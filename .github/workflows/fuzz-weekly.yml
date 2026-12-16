@@ -43,7 +43,7 @@ jobs:
           for target in "${targets[@]}"; do
             echo "::group::bolero $target (${FUZZ_TIME})"
             cargo bolero test --package pactwright-pact --profile release --sanitizer NONE \
-              --time "$FUZZ_TIME" \
+              -T "$FUZZ_TIME" \
               --corpus-dir "$CORPUS_DIR/$target" \
               --crashes-dir "$CRASHES_DIR/$target" \
               "test::fuzz::$target"

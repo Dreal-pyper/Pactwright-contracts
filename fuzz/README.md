@@ -18,7 +18,7 @@ crate-internal hashing used to sign attestations.
 cargo test fuzz                     # bounded: 200 cases per target, part of CI (`ci.yml`)
 cargo install cargo-bolero --version 0.13.5 --locked --no-default-features --features libfuzzer
 cargo bolero test --package pactwright-pact --profile release --sanitizer NONE \
-  --time 120s --corpus-dir target/fuzz-corpus/fuzz_amounts_always_sum_to_cap \
+  -T 120s --corpus-dir target/fuzz-corpus/fuzz_amounts_always_sum_to_cap \
   --crashes-dir target/fuzz-crashes/fuzz_amounts_always_sum_to_cap \
   test::fuzz::fuzz_amounts_always_sum_to_cap
 ```
@@ -42,7 +42,7 @@ To reproduce a crash locally from that artifact:
 mkdir -p /tmp/crash-repro /tmp/crash-out
 cp <artifact>/fuzz_metered_amounts_sum_to_cap/<crashing-input> /tmp/crash-repro/
 cargo bolero test --package pactwright-pact --profile release --sanitizer NONE \
-  --time 5s --corpus-dir /tmp/crash-repro --crashes-dir /tmp/crash-out \
+  -T 5s --corpus-dir /tmp/crash-repro --crashes-dir /tmp/crash-out \
   test::fuzz::fuzz_metered_amounts_sum_to_cap
 ```
 
